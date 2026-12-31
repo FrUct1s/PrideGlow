@@ -2,7 +2,7 @@
   <img src="images/icon.png" width="128" alt="A dark heart with a glowing rainbow edge">
 </p>
 
-<h1 align="center"><img src="images/title.svg" height="44" alt="Pride Glow"></h1>
+<p align="center"><img src="images/title.svg" height="44" alt="Pride Glow"></p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/for-Windows_11-1f6feb" alt="for: Windows 11">
@@ -13,66 +13,59 @@
 
 <p align="center"><img src="images/rainbow-line.svg" width="100%" height="4" alt=""></p>
 
-A **[Windhawk](https://windhawk.net)** mod for Windows 11. It puts a **rainbow glow** around the active window, a **dull rainbow border** around the others, and turns **minimize, maximize and close** into rainbow lines. In File Explorer, **selected lines** get a rainbow background.
+A **[Windhawk](https://windhawk.net)** mod for Windows 11. The active window gets a **rainbow glow**, all others a **dull rainbow border**. **Minimize, maximize and close** turn into rainbow lines, and **selected lines** in File Explorer get a rainbow background.
+
+## Install
+
+You need **[Windhawk](https://windhawk.net)** first.
+
+1. Download **PrideGlow.zip** from the **[latest release](https://github.com/FrUct1s/PrideGlow/releases/latest)** and unpack it.
+2. Double-click **Install.cmd** and allow it to make changes. It needs administrator rights because Windhawk keeps its mods in a protected folder.
+
+**Or compile it yourself:** in Windhawk, choose **Create a new mod**, replace the whole text with **[pride-glow.wh.cpp](pride-glow.wh.cpp)** and press **Compile Mod**.
+
+The mod isn't in Windhawk's own list, so it doesn't update by itself. You can remove it in Windhawk like any other mod.
+
+> [!TIP]
+> Tested on Windows 11 build 26300 with Windhawk 1.7.3 and 100% display scaling. If something looks wrong, turn the mod off in Windhawk and everything is back to normal.
 
 > [!NOTE]
 > **AI ([Pair](https://ai-declaration.md/)):** **[FrUct1s](https://github.com/FrUct1s)** and Claude create the code together. Images/Icons are generated.
+
+## What it looks like
 
 <p align="center">
   <img src="images/overview.png" alt="The active window with a bright rainbow glow, and another window behind it with a thin, dull rainbow border">
 </p>
 
-## Window buttons
+### Window buttons
 
 <p align="center">
   <img src="images/buttons.png" alt="Minimize, maximize and close on dark, light and colored title bars, without the mod and with it">
 </p>
 
-The mod looks at a picture of each window to find its buttons, and draws exactly over them. So they also fit in programs that put them somewhere else, such as Discord. Buttons that look different, such as the small cross of tool windows, keep their look.
+The mod looks at a picture of each window to find the buttons and draws right over them. That's why it also works in programs like Discord that put them somewhere else. Buttons that look different, like the small cross of tool windows, stay as they are.
 
-## File Explorer
+### File Explorer
 
 <p align="center">
   <img src="images/explorer.png" alt="A list of files in File Explorer. The selected line has a rainbow background and border.">
 </p>
 
-Selected lines get a dull rainbow behind them, so the text stays easy to read. The line under the mouse gets a weaker one.
-
-## How it works
-
-- **Windows:** this part runs in a `windhawk.exe` process of its own. It lays click-through windows over the others and **loads nothing into other programs**.
-- **File Explorer:** only the part for selected lines loads into Explorer.
-- **Full screen games:** while one is in front, the colors stand still and the mod doesn't look for buttons. A window that you open meanwhile gets its rainbow buttons once you leave the game.
+The rainbow behind selected lines is dull, so you can still read the text. The line under the mouse gets a weaker one.
 
 ## Settings
 
 In Windhawk, open **Pride Glow** and its **Settings** tab.
 
-- **Glow around the active window:** on (default) or off
-- **Dull border around the other windows:** on (default) or off
-- **Rainbow minimize, maximize and close buttons:** on (default) or off
-- **Line on the taskbar:** on or off (default)
-- **Moving colors:** on or off (default)
-- **File Explorer:** the rainbow behind selected lines on (default) or off, how strong the background and the border are, and whether the line under the mouse gets it too
+- **On by default:** the glow around the active window, the dull border around the others, the rainbow buttons and the rainbow in File Explorer
+- **Off by default:** a line on the taskbar and moving colors
+- **File Explorer:** you can also change how strong the background and the border are, and if the line under the mouse gets it too
 
-## Install
+## Good to know
 
-You need **[Windhawk](https://windhawk.net)**. Pride Glow is not in Windhawk's own list of mods, so it doesn't update by itself.
-
-**Compiled:**
-
-1. Download **PrideGlow.zip** from the **[latest release](https://github.com/FrUct1s/PrideGlow/releases/latest)** and unpack it.
-2. Double-click **Install.cmd** and allow it to make changes. It needs administrator rights, because Windhawk keeps its mods in a protected folder.
-
-**Or compile it yourself in Windhawk:**
-
-1. In Windhawk, choose **Create a new mod**.
-2. Replace the whole text with the one of **[pride-glow.wh.cpp](pride-glow.wh.cpp)** and press **Compile Mod**.
-
-To remove it, open the mod in Windhawk and remove it there.
-
-> [!TIP]
-> Tested on Windows 11 build 26300 with Windhawk 1.7.3 and 100% display scaling. If something looks wrong, turn the mod off in Windhawk, and everything is as before.
+- **Other programs:** the glow and the buttons are click-through windows on top of the others. They run in their own `windhawk.exe` process, so **nothing gets loaded into your programs**. Only the part for selected lines loads into File Explorer.
+- **Full screen games:** while you play, the colors stand still and the mod doesn't look for buttons. If you open a window during the game, it gets its rainbow buttons once you leave the game.
 
 ## License
 
