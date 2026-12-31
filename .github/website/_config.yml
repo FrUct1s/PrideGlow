@@ -1,0 +1,5 @@
+# Settings for https://fruct1s.github.io/PrideGlow/, built from README.md by .github/workflows/website.yml.
+title: Pride Glow, a Windhawk mod for Windows 11
+description: Rainbow glow around windows, rainbow minimize, maximize and close buttons, and rainbow selection in File Explorer for Windows 11.
+plugins:
+  - jekyll-sitemap # a list of pages for search engines

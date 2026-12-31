@@ -1,0 +1,36 @@
+# Builds https://fruct1s.github.io/PrideGlow/ from README.md, the images and the files in
+# .github/website, whenever one of them changes on the main branch.
+# In the repository's settings, Pages > Source has to be "GitHub Actions".
+name: Website
+
+on:
+  push:
+    branches: [main]
+    paths: [README.md, LICENSE, "images/**", ".github/website/**", .github/workflows/website.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write # publish the website
+
+concurrency: website
+
+jobs:
+  publish:
+    # Does nothing until Pages is turned on in the settings.
+    if: github.ref_name == 'main' && github.event.repository.has_pages
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      # The website builder needs everything in one folder.
+      - run: cp -r README.md LICENSE images .github/website/
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: .github/website
+      - uses: actions/upload-pages-artifact@v5
+      - uses: actions/deploy-pages@v5
+        id: publish

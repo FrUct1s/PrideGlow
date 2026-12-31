@@ -1,0 +1,35 @@
+# Publishes the compiled mod as PrideGlow.zip. Runs when the version in pride-glow.wh.cpp is new.
+# The files in compiled/32 and compiled/64 have to be of the same version.
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths: [pride-glow.wh.cpp, "compiled/**", CHANGELOG.md, .github/workflows/release.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write # create the release
+
+concurrency: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish
+        run: |
+          version=$(tr -d '\r' < pride-glow.wh.cpp | sed -n 's:^// @version *::p')
+          if gh release view "v$version" > /dev/null 2>&1; then echo "v$version is published already"; exit 0; fi
+          for bits in 32 64; do
+            ls compiled/$bits/local@pride-glow_"$version"_*.dll || { echo "::error::compiled/$bits is not version $version"; exit 1; }
+          done
+          cp -r compiled PrideGlow
+          cp pride-glow.wh.cpp LICENSE PrideGlow/
+          zip -r PrideGlow.zip PrideGlow
+          # The part of the changelog about this version.
+          awk -v v="## $version" '$0 == v {on = 1; next} /^## / {on = 0} on' CHANGELOG.md > notes.md
+          gh release create "v$version" --target "$GITHUB_SHA" --title "v$version" --notes-file notes.md PrideGlow.zip
