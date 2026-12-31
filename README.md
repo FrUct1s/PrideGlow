@@ -22,7 +22,12 @@ You need **[Windhawk](https://windhawk.net)** first.
 1. Download **PrideGlow.zip** from the **[latest release](https://github.com/FrUct1s/PrideGlow/releases/latest)** and unpack it.
 2. Double-click **Install.cmd** and allow it to make changes. It needs administrator rights because Windhawk keeps its mods in a protected folder.
 
-**Or compile it yourself:** in Windhawk, choose **Create a new mod**, replace the whole text with **[pride-glow.wh.cpp](pride-glow.wh.cpp)** and press **Compile Mod**.
+<details markdown="1">
+<summary><b>Or compile it yourself</b></summary>
+
+In Windhawk, choose **Create a new mod**, replace the whole text with **[pride-glow.wh.cpp](pride-glow.wh.cpp)** and press **Compile Mod**.
+
+</details>
 
 The mod isn't in Windhawk's own list, so it doesn't update by itself. You can remove it in Windhawk like any other mod.
 
@@ -58,14 +63,24 @@ The rainbow behind selected lines is dull, so you can still read the text. The l
 
 In Windhawk, open **Pride Glow** and its **Settings** tab.
 
+<details markdown="1">
+<summary><b>All settings</b></summary>
+
 - **On by default:** the glow around the active window, the dull border around the others, the rainbow buttons and the rainbow in File Explorer
 - **Off by default:** a line on the taskbar and moving colors
 - **File Explorer:** you can also change how strong the background and the border are, and if the line under the mouse gets it too
 
+</details>
+
 ## Good to know
+
+<details markdown="1">
+<summary><b>Other programs and full screen games</b></summary>
 
 - **Other programs:** the glow and the buttons are click-through windows on top of the others. They run in their own `windhawk.exe` process, so **nothing gets loaded into your programs**. Only the part for selected lines loads into File Explorer.
 - **Full screen games:** while you play, the colors stand still and the mod doesn't look for buttons. If you open a window during the game, it gets its rainbow buttons once you leave the game.
+
+</details>
 
 ## License
 
