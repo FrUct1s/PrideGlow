@@ -1,6 +1,6 @@
 # Puts the compiled Pride Glow mod into Windhawk. Install.cmd starts it. Needs administrator rights.
 # If the mod is already there, it is updated and keeps its settings.
-# AI (Pair): FrUct1s and Claude create the code together.
+# AI (Copilot): Claude writes most of the code, and FrUct1s plans, reviews and tests.
 param([string]$Data = (Join-Path $env:ProgramData 'Windhawk'), [string]$Mods = 'HKLM:\SOFTWARE\Windhawk\Engine\Mods', [switch]$Test)
 $ErrorActionPreference = 'Stop'
 

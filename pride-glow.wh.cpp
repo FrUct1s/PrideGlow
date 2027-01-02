@@ -15,7 +15,7 @@
 # Pride Glow
 PrideGlow and Pride Selection in one mod.
 
-> **AI ([Pair](https://ai-declaration.md/)):** **[FrUct1s](https://github.com/FrUct1s)** and Claude create the code together.
+> **AI ([Copilot](https://ai-declaration.md/)):** Claude writes most of the code, and **[FrUct1s](https://github.com/FrUct1s)** plans, reviews and tests.
 
 - **Windows:** a rainbow glow around the active window, a dull rainbow border around the others, and rainbow
   minimize, maximize and close buttons. This part runs in a windhawk.exe process of its own. It puts click-through
