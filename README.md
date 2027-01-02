@@ -35,7 +35,7 @@ The mod isn't in Windhawk's own list, so it doesn't update by itself. You can re
 > Tested on Windows 11 build 26300 with Windhawk 1.7.3 and 100% display scaling. If something looks wrong, turn the mod off in Windhawk and everything is back to normal.
 
 > [!NOTE]
-> **AI ([Copilot](https://ai-declaration.md/)):** Claude writes most of the code, and **[FrUct1s](https://github.com/FrUct1s)** plans, reviews and tests. Images/Icons are generated.
+> **AI ([Copilot](https://ai-declaration.md/)):** **[FrUct1s](https://github.com/FrUct1s)** and Claude create the code together. Images/Icons are generated.
 
 ## What it looks like
 
